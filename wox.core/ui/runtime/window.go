@@ -11,6 +11,10 @@ func ConfigureSoftwareRendering(enabled bool) { window.ConfigureSoftwareRenderin
 // SoftwareRenderingEnabled reports the preference applied at process startup.
 func SoftwareRenderingEnabled() bool { return window.SoftwareRenderingEnabled() }
 
+// ConfigureKeepRendererWarm keeps hidden windows' renderers alive so the next show skips
+// graphics device recreation. Takes effect immediately; no restart needed.
+func ConfigureKeepRendererWarm(enabled bool) { window.ConfigureKeepRendererWarm(enabled) }
+
 // ReleaseIdleTextMetricsCache drops all cached MeasureText results while every
 // window is hidden. The hot set is re-measured lazily on the first frame after
 // show, which costs far less than keeping the strings resident while idle.

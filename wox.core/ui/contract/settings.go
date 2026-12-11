@@ -157,6 +157,7 @@ type GeneralSettings struct {
 	LogLevel                           string
 	UseSoftwareRendering               bool
 	SoftwareRenderingRestartRequired   bool
+	KeepRendererWarm                   bool
 	UsePinYin                          bool
 	SwitchInputMethodABC               bool
 	HideOnStart                        bool

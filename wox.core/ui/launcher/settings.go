@@ -63,6 +63,7 @@ type settingsData struct {
 	TrayQuerySupported                 bool
 	UseSoftwareRendering               bool
 	SoftwareRenderingRestartRequired   bool
+	KeepRendererWarm                   bool
 	UsePinYin                          bool
 	SwitchInputMethodABC               bool
 	HideOnStart                        bool
@@ -673,6 +674,7 @@ func settingsDataFromContract(loaded contract.GeneralSettings) (settingsData, er
 		TrayQuerySupported:                 loaded.TrayQuerySupported,
 		UseSoftwareRendering:               loaded.UseSoftwareRendering,
 		SoftwareRenderingRestartRequired:   loaded.SoftwareRenderingRestartRequired,
+		KeepRendererWarm:                   loaded.KeepRendererWarm,
 		UsePinYin:                          loaded.UsePinYin,
 		SwitchInputMethodABC:               loaded.SwitchInputMethodABC,
 		HideOnStart:                        loaded.HideOnStart,
@@ -1598,6 +1600,7 @@ func settingItems(tab string, data settingsData) []settingItem {
 			{key: "EnableGlance", title: "Glance", description: "Show glance content beside the query", value: boolValue(data.EnableGlance), choices: boolChoices},
 			{key: "HideGlanceIcon", title: "Hide glance icon", description: "Keep the query box visually minimal", value: boolValue(data.HideGlanceIcon), choices: boolChoices},
 			{key: "UseSoftwareRendering", title: "i18n:ui_software_rendering", description: "i18n:ui_software_rendering_tips", value: boolValue(data.UseSoftwareRendering), choices: boolChoices},
+			{key: "KeepRendererWarm", title: "i18n:ui_keep_renderer_warm", description: "i18n:ui_keep_renderer_warm_tips", value: boolValue(data.KeepRendererWarm), choices: boolChoices},
 		}
 	case "hotkey":
 		modifier := "Alt"

@@ -85,6 +85,8 @@
   "ui_rendering": "渲染",
   "plugin_sys_restart_wox": "重启 Wox",
   "plugin_sys_restart_wox_failed": "重启 Wox 失败：%s",
+  "ui_keep_renderer_warm": "隐藏时保留渲染器",
+  "ui_keep_renderer_warm_tips": "Wox 隐藏后保留显示设备，使窗口可以立即呼出。默认情况下 Wox 会在隐藏 30 秒后释放它以节省约 60 MB 内存，但在部分显卡上会让下一次呼出延迟接近 1 秒。仅对当前设备生效。",
   "ui_software_rendering": "使用软件渲染（CPU）",
   "ui_software_rendering_tips": "使用 CPU 渲染界面，可用于解决显卡驱动兼容问题，但可能增加 CPU 占用。更改后需重启 Wox，仅对当前设备生效。",
   "plugin_converter_rates_offline_fallback": "离线模式已开启，正在使用兜底汇率",

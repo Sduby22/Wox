@@ -29,6 +29,16 @@ func ConfigureSoftwareRendering(enabled bool) {
 // SoftwareRenderingEnabled reports the preference applied at process startup.
 func SoftwareRenderingEnabled() bool { return softwareRenderingEnabled.Load() }
 
+var keepRendererWarm atomic.Bool
+
+// ConfigureKeepRendererWarm trades hidden memory for show latency: when enabled, hidden windows
+// keep their renderer and graphics device instead of releasing them after the idle delay.
+// Recreating a hardware device can take close to a second on some drivers. Safe to call at any time.
+func ConfigureKeepRendererWarm(enabled bool) { keepRendererWarm.Store(enabled) }
+
+// KeepRendererWarmEnabled reports whether hidden renderer trimming is currently disabled.
+func KeepRendererWarmEnabled() bool { return keepRendererWarm.Load() }
+
 var errWindowClosed = errors.New("woxui: window is closed")
 
 // windowLifecycle tracks the portable Close/OnClosed state machine for Window.

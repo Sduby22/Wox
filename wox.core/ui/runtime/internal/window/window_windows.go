@@ -2168,7 +2168,8 @@ func (w *platformWindow) executeCommand(command windowCommand) windowCommandResu
 		w.nativeFilePreview = nil
 		return windowCommandResult{err: err}
 	case windowCommandTrimRenderer:
-		if w.focus.visible || w.renderer == nil {
+		// Re-check the preference: it may have been enabled after this timer was armed.
+		if w.focus.visible || w.renderer == nil || keepRendererWarm.Load() {
 			return windowCommandResult{}
 		}
 		// The native WebView holds a raw pointer to this renderer's composition visuals, so the
@@ -2532,6 +2533,11 @@ func (w *platformWindow) stopRendererCacheClearTimer() {
 func (w *platformWindow) scheduleRendererTrim() {
 	if w.rendererTrimTimer != nil {
 		w.rendererTrimTimer.Stop()
+		w.rendererTrimTimer = nil
+	}
+	// The user chose show latency over hidden memory, so leave the renderer alive.
+	if keepRendererWarm.Load() {
+		return
 	}
 	w.rendererTrimTimer = time.AfterFunc(windowsRendererTrimDelay, func() {
 		_ = w.call(windowCommand{kind: windowCommandTrimRenderer})

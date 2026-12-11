@@ -53,6 +53,7 @@ func (s *CoreServices) GeneralSettings(ctx context.Context, sessionID string) (c
 		LogLevel:                           util.NormalizeLogLevel(woxSetting.LogLevel.Get()),
 		UseSoftwareRendering:               woxSetting.UseSoftwareRendering.Get(),
 		SoftwareRenderingRestartRequired:   woxSetting.UseSoftwareRendering.Get() != woxui.SoftwareRenderingEnabled(),
+		KeepRendererWarm:                   woxSetting.KeepRendererWarm.Get(),
 		UsePinYin:                          woxSetting.UsePinYin.Get(),
 		SwitchInputMethodABC:               woxSetting.SwitchInputMethodABC.Get(),
 		HideOnStart:                        woxSetting.HideOnStart.Get(),
@@ -224,6 +225,12 @@ func (s *CoreServices) UpdateGeneralSetting(ctx context.Context, sessionID strin
 		if err := woxSetting.UseSoftwareRendering.Set(boolValue); err != nil {
 			return err
 		}
+	case "KeepRendererWarm":
+		if err := woxSetting.KeepRendererWarm.Set(boolValue); err != nil {
+			return err
+		}
+		// Unlike the rendering backend, this only gates the hidden trim timer, so apply it live.
+		woxui.ConfigureKeepRendererWarm(boolValue)
 	case "UsePinYin":
 		woxSetting.UsePinYin.Set(boolValue)
 	case "SwitchInputMethodABC":

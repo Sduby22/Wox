@@ -467,7 +467,7 @@ func (a *App) settingsSectionLabel(tab, key string) string {
 	}
 	if tab == "appearance" {
 		switch key {
-		case "UseSoftwareRendering":
+		case "UseSoftwareRendering", "KeepRendererWarm":
 			return a.language.translate("i18n:ui_rendering")
 		case "LangCode":
 			return a.language.translate("i18n:ui_general_section_language")
@@ -488,6 +488,7 @@ func (a *App) settingsSectionLabel(tab, key string) string {
 func (c *generalSettingsController) localizedSettingItem(item settingItem) settingItem {
 	keys := map[string][2]string{
 		"UseSoftwareRendering": {"ui_software_rendering", "ui_software_rendering_tips"},
+		"KeepRendererWarm":     {"ui_keep_renderer_warm", "ui_keep_renderer_warm_tips"},
 		"EnableAutostart":      {"ui_autostart", "ui_autostart_tips"}, "HideOnStart": {"ui_hide_on_start", "ui_hide_on_start_tips"},
 		"LaunchMode": {"ui_launch_mode", "ui_launch_mode_tips"}, "StartPage": {"ui_start_page", "ui_start_page_tips"},
 		"IgnoreHotkeysOnFullscreen": {"ui_hotkey_ignore_fullscreen", "ui_hotkey_ignore_fullscreen_tips"},

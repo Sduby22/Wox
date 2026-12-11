@@ -85,6 +85,8 @@
   "ui_rendering": "Rendering",
   "plugin_sys_restart_wox": "Restart Wox",
   "plugin_sys_restart_wox_failed": "Failed to restart Wox: %s",
+  "ui_keep_renderer_warm": "Keep renderer loaded while hidden",
+  "ui_keep_renderer_warm_tips": "Keep the graphics device alive after Wox is hidden so the window appears instantly. By default Wox releases it after 30 seconds to save about 60 MB of memory, which can delay the next show by up to a second on some graphics cards. Applies only to this device.",
   "ui_software_rendering": "Use software rendering (CPU)",
   "ui_software_rendering_tips": "Render the interface using the CPU to work around graphics driver issues. May increase CPU usage. Restart Wox after changing this setting. Applies only to this device.",
   "plugin_converter_rates_offline_fallback": "Offline mode is enabled; using fallback exchange rates",

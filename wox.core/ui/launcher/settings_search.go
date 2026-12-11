@@ -39,6 +39,7 @@ type settingsSearchResult struct {
 
 var builtInSettingSearchAliases = map[string][]string{
 	"UseSoftwareRendering":      {"CPU", "GPU", "WARP", "software rendering"},
+	"KeepRendererWarm":          {"GPU", "renderer", "memory", "slow show", "latency"},
 	"MainHotkey":                {"shortcut", "main hotkey"},
 	"RefinementHotkey":          {"filter", "refinement", "shortcut"},
 	"ActionPanelHotkey":         {"action hotkey", "more actions", "action panel"},

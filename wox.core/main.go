@@ -361,6 +361,7 @@ func run() {
 	}
 	// Apply the persisted backend before the first native renderer is created.
 	woxui.ConfigureSoftwareRendering(woxSetting.UseSoftwareRendering.Get())
+	woxui.ConfigureKeepRendererWarm(woxSetting.KeepRendererWarm.Get())
 	if !supervisor.DebugModeEnabled() {
 		util.GetLogger().SetLevel(woxSetting.LogLevel.Get())
 	}

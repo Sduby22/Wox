@@ -25,6 +25,8 @@ type WoxSetting struct {
 	LogLevel                  *WoxSettingValue[string]
 	// UseSoftwareRendering is a device-local driver workaround, applied only at startup.
 	UseSoftwareRendering *WoxSettingValue[bool]
+	// KeepRendererWarm is device-local because renderer recreation cost depends on the graphics driver.
+	KeepRendererWarm     *WoxSettingValue[bool]
 	UsePinYin            *WoxSettingValue[bool]
 	SwitchInputMethodABC *WoxSettingValue[bool]
 	HideOnStart          *WoxSettingValue[bool]
@@ -492,6 +494,7 @@ func NewWoxSetting(store *WoxSettingStore) *WoxSetting {
 			return strings.EqualFold(level, LogLevelInfo) || strings.EqualFold(level, LogLevelDebug)
 		}),
 		UseSoftwareRendering: NewLocalWoxSettingValue(store, "UseSoftwareRendering", false),
+		KeepRendererWarm:     NewLocalWoxSettingValue(store, "KeepRendererWarm", false),
 		UsePinYin:            NewWoxSettingValue(store, "UsePinYin", usePinYin),
 		SwitchInputMethodABC: NewWoxSettingValue(store, "SwitchInputMethodABC", false),
 		ShowTray:             NewWoxSettingValue(store, "ShowTray", true),
